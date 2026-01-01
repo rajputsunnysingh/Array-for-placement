@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluestock - Stock Market Solutions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffc107;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            background-color: white;
+        }
+
+        h2 {
+            color: #007bff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #007bff;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        ul {
+            list-style-type: square;
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Bluestock</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#summary">SUMMARY</a></li>
+                <li><a href="#profit-loss">PROFIT & LOSS</a></li>
+                <li><a href="#balance-sheet">BALANCE SHEET</a></li>
+                <li><a href="#cash-flow">CASH FLOW</a></li>
+                <li><a href="#ratio">RATIO</a></li>
+                <li><a href="#documents">DOCUMENTS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>HOME</h2>
+            <p>Welcome to Bluestock, your reliable partner in stock market analysis and financial insights.</p>
+        </section>
+
+        <section id="summary">
+            <h2>SUMMARY</h2>
+            <p>Here's a summary of your recent activities and portfolio performance:</p>
+            <ul>
+                <li>Investments: $50,000</li>
+                <li>Returns: $5,000</li>
+                <li>Net Worth: $55,000</li>
+                <li>Investments: $60,000</li>
+                <li>Returns: $7,000</li>
+                <li>Net Worth: $67,000</li>
+                <li>Investments: $80,000</li>
+                <li>Returns: $10,000</li>
+                <li>Net Worth: $90,000</li>
+            </ul>
+        </section>
+
+        <section id="profit-loss">
+            <h2>PROFIT & LOSS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Profit</th>
+                        <th>Loss</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>January</td>
+                        <td>$3,000</td>
+                        <td>$500</td>
+                    </tr>
+                    <tr>
+                        <td>February</td>
+                        <td>$2,500</td>
+                        <td>$700</td>
+                    </tr>
+                    <tr>
+                        <td>March</td>
+                        <td>$4,000</td>
+                        <td>$800</td>
+                    </tr>
+                    <tr>
+                        <td>April</td>
+                        <td>$3,500</td>
+                        <td>$600</td>
+                    </tr>
+                    <tr>
+                        <td>May</td>
+                        <td>$5,000</td>
+                        <td>$1,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="balance-sheet">
+            <h2>BALANCE SHEET</h2>
+            <p>Your current assets and liabilities are as follows:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Assets</td>
+                        <td>$60,000</td>
+                    </tr>
+                    <tr>
+                        <td>Liabilities</td>
+                        <td>$10,000</td>
+                    </tr>
+                    <tr>
+                        <td>Assets</td>
+                        <td>$80,000</td>
+                    </tr>
+                    <tr>
+                        <td>Liabilities</td>
+                        <td>$15,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="cash-flow">
+            <h2>CASH FLOW</h2>
+            <ul>
+                <li>Income: $8,000</li>
+                <li>Expenses: $3,000</li>
+                <li>Net Cash Flow: $5,000</li>
+                <li>Income: $10,000</li>
+                <li>Expenses: $4,000</li>
+                <li>Net Cash Flow: $6,000</li>
+            </ul>
+        </section>
+
+        <section id="ratio">
+            <h2>RATIO</h2>
+            <ul>
+                <li>Debt-to-Equity: 0.2</li>
+                <li>Current Ratio: 3.0</li>
+                <li>Return on Investment: 10%</li>
+                <li>Debt-to-Equity: 0.25</li>
+                <li>Current Ratio: 3.2</li>
+                <li>Return on Investment: 11%</li>
+            </ul>
+        </section>
+
+        <section id="documents">
+            <h2>DOCUMENTS</h2>
+            <ul>
+                <li>Stock Purchase Agreement.pdf</li>
+                <li>Annual Financial Report.pdf</li>
+                <li>Tax Documents.zip</li>
+                <li>Audit Summary.pdf</li>
+                <li>Portfolio Overview.pptx</li>
+                <li>Revenue Projections.xlsx</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2024 Bluestock. All Rights Reserved.
+    </footer>
+</body>
+
+</html>

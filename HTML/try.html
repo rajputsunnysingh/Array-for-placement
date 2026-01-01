@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Project Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #2e8b57;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+.dashboard {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px;
+  width: 200px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.2em;
+}
+
+footer {
+  text-align: center;
+  background-color: #2e8b57;
+  padding: 10px;
+  color: white;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>WEARABLE HEALTH MONITORING SYSTEM</h1>
+    </header>
+
+    <section class="dashboard">
+        <div class="card">
+            <h2>Temperature Sensor</h2>
+            <p id="temperature">-- °C</p>
+        </div>
+
+        <div class="card">
+            <h2>Humidity Sensor</h2>
+            <p id="humidity">-- %</p>
+        </div>
+
+        <div class="card">
+            <h2>Light Sensor</h2>
+            <p id="light">-- lx</p>
+        </div>
+
+        <div class="card">
+            <h2>Pressure Sensor</h2>
+            <p id="pressure">-- hPa</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>IoT Project | All rights reserved © 2024</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

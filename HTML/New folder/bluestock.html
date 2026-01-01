@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invest.io - Stock Insights</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <!-- Navbar section -->
+    <nav class="navbar">
+        <div class="brand">
+            <a href="/">Invest.io</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/">Screens</a></li>
+            <li class="dropdown">
+                <a>Tools ▼</a>
+                <div class="dropdown-menu" id="tools-dropdown-trigger">
+                    <a href="/"><i class="fa-solid fa-magnifying-glass"></i> <span class="tools">Create a stock
+                            screen</span></a>
+                    <a href="/"><i class="fa-solid fa-truck"></i> <span class="tools">Commodity price</span></a>
+                    <a href="/"><i class="fa-solid fa-hand-holding-dollar"></i> <span class="tools">Search stake
+                            holders</span></a>
+                    <a href="/"><i class="fa-solid fa-bullhorn"></i> <span class="tools">Latest Announcements</span></a>
+                </div>
+            </li>
+        </ul>
+        <div class="actions">
+            <input type="text" class="search-box" id="mobile-search" placeholder="Search" />
+            <div class="user-dropdown">
+                <i class="fa-solid fa-user user-icon"><a href="/components/Login/login.html">Login</a></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Box (Hidden by Default) -->
+    <div class="mobile-search-container hidden">
+        <input type="text" class="search-box" id="mobile-search" placeholder="Search" />
+    </div>
+
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <ul class="header-list">
+                <li><a href="#about" id="companyName" class="active" onclick="setActiveHeader('#about')"></a></li>
+                <li><a href="#analysis" onclick="setActiveHeader('#analysis')">Analysis</a></li>
+                <li><a href="#profit-loss" onclick="setActiveHeader('#profit-loss')">Profit & loss</a></li>
+                <li><a href="#balance-sheet" onclick="setActiveHeader('#balance-sheet')">Balance Sheet</a></li>
+                <li><a href="#cash-flow" onclick="setActiveHeader('#cash-flow')">Cash Flow</a></li>
+                <li><a href="#ratios" onclick="setActiveHeader('#ratios')">Ratios</a></li>
+                <li><a href="#documents" onclick="setActiveHeader('#documents')">Documents</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Screen 1 Search Page -->
+    <div class="screen" id="screen1">
+        <main>
+            <h1>
+                Find the right pick with <span class="highlight">Invest.io</span>
+            </h1>
+        </main>
+        <div class="illustration">
+            <img src="./assets/header-Photoroom.png" alt="Illustration" />
+        </div>
+        <div class="search-section">
+            <input type="text" placeholder="Search for a company..." id="searchInput" />
+            <div class="company-buttons">
+                <button class="company-btn" onclick="showDetails('TCS', 'https://via.placeholder.com/60')">
+                    TCS
+                </button>
+                <button class="company-btn" onclick="showDetails('M&M', 'https://via.placeholder.com/60')">
+                    M&M
+                </button>
+                <button class="company-btn" onclick="showDetails('HDFC', 'https://via.placeholder.com/60')">
+                    HDFC Bank
+                </button>
+                <button class="company-btn" onclick="showDetails('Reliance', 'https://via.placeholder.com/60')">
+                    Reliance
+                </button>
+                <button class="company-btn" onclick="showDetails('L&T', 'https://via.placeholder.com/60')">
+                    L&T
+                </button>
+                <button class="company-btn" onclick="showDetails('Zomato', 'https://via.placeholder.com/60')">
+                    Zomato
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2 Company Details -->
+    <div class="screen" id="screen2" style="display: none;">
+        <!-- Content Sections -->
+
+        <!-- About -->
+        <section class="tab-content company-details" id="about">
+            <!-- Company header Section -->
+            <div class="company-header">
+                <div class="logo-container">
+                    <img src="assets/tcs.png" alt="Company Logo" class="company-logo" />
+                    <div class="company-info">
+                        <h1>Tata Consultancy Services Ltd</h1>
+                        <div class="company-links">
+                            <a href="https://www.tcs.com" target="_blank" class="link">
+                                <i class="fa-solid fa-link"></i> tcs.com
+                            </a>
+                            <span class="separator"><a href="/bse"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            <span class="bse">BSE: 532540</span>
+                            <span class="separator"><a href="/nse"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            <span class="nse">NSE: TCS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="export-btn"><i class="fa-solid fa-download"></i></button>
+                    <button class="lunch-btn">+ Lunch</button>
+                    <button class="launch-btn">LAUNCH CHART</button>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Metrics Section -->
+                <div class="metrics">
+                    <div class="metric-item">
+                        <span class="label">Book Value</span>
+                        <span class="value"><span class="rupees">₹</span>281</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="label">ROCE</span>
+                        <span class="value">64.3%</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="label">Face Value</span>
+                        <span class="value"><span class="rupees">₹</span>1.00</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="label">ROE</span>
+                        <span class="value">51.5%</span>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div class="about-section">
+                    <!-- Mobile Action Buttons -->
+                    <div class="mobile-action-buttons">
+                        <button class="export-btn"><i class="fa-solid fa-download"></i></button>
+                        <button class="lunch-btn">+ Lunch</button>
+                        <button class="launch-btn">LAUNCH CHART</button>
+                    </div>
+
+                    <h3>About</h3>
+                    <p>
+                        Tata Consultancy Services is the flagship company of the Tata Group. It
+                        is an IT services, consulting, and business solutions organization that
+                        has been partnering with many of the world's largest businesses in their
+                        transformation journeys for over 50 years.
+                        <a href="/read-more" class="read-more"><i class="fa-brands fa-readme"></i></a>
+                    </p>
+                    <h3 class="key-points">Key Points</h3>
+                    <ul>
+                        <li>
+                            <span class="key">Revenue Breakup Q2FY24</span><br>
+                            <span class="rev">BFSI - 32.6%</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Responsive Links -->
+                <div class="responsive-links">
+                    <a href="https://www.tcs.com" target="_blank" class="link">
+                        <i class="fa-solid fa-link"></i> tcs.com
+                    </a>
+                    <span class="separator"><a href="/bse"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        BSE:
+                        532540</span>
+                    <span class="separator"><a href="/nse"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        NSE:
+                        TCS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis -->
+        <section class="tab-content" id="analysis">
+            <div class="analysis-content">
+                <div class="analysis-container">
+                    <div class="pros">
+                        <h4>PROS</h4>
+                        <ul>
+                            <li>Company is almost debt free.</li>
+                            <li>Company has a good return on equity (ROE) track record: 3 Years ROE 47.4%</li>
+                            <li>Company has been maintaining a healthy dividend payout of 66.2%</li>
+                        </ul>
+                    </div>
+                    <div class="cons">
+                        <h4>CONS</h4>
+                        <ul>
+                            <li>Stock is trading at 15.3 times its book value</li>
+                            <li>The company has delivered a poor sales growth of 10.5% over past five years.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="note">* The pros and cons are machine generated. <i class="fa-solid fa-info-circle"></i></p>
+            </div>
+        </section>
+
+        <!-- Profit and Loss -->
+        <section class="tab-content" id="profit-loss">
+            <div class="data-container">
+                <h2>Profit & Loss</h2>
+                <div class="profit-loss-container">
+                    <div class="table-wrapper">
+                        <table class="profit-loss-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Mar 2013</th>
+                                    <th>Mar 2014</th>
+                                    <th>Mar 2015</th>
+                                    <th>Mar 2016</th>
+                                    <th>Mar 2017</th>
+                                    <th>Mar 2018</th>
+                                    <th>Mar 2019</th>
+                                    <th>Mar 2020</th>
+                                    <th>Mar 2021</th>
+                                    <th>Mar 2022</th>
+                                    <th>Mar 2023</th>
+                                    <th>Mar 2024</th>
+                                    <th>TTM</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="first-col">Sales</td>
+                                    <td>62,989</td>
+                                    <td>81,809</td>
+                                    <td>94,648</td>
+                                    <td>108,646</td>
+                                    <td>117,966</td>
+                                    <td>123,104</td>
+                                    <td>146,463</td>
+                                    <td>156,949</td>
+                                    <td>164,177</td>
+                                    <td>191,754</td>
+                                    <td>225,458</td>
+                                    <td>240,893</td>
+                                    <td>248,692</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Expenses</td>
+                                    <td>44,950</td>
+                                    <td>56,657</td>
+                                    <td>70,167</td>
+                                    <td>77,969</td>
+                                    <td>85,655</td>
+                                    <td>90,588</td>
+                                    <td>106,957</td>
+                                    <td>114,840</td>
+                                    <td>117,631</td>
+                                    <td>138,697</td>
+                                    <td>166,199</td>
+                                    <td>176,597</td>
+                                    <td>181,747</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Operating Profit</b></td>
+                                    <td><b>18,040</b></td>
+                                    <td><b>25,153</b></td>
+                                    <td><b>24,482</b></td>
+                                    <td><b>30,677</b></td>
+                                    <td><b>32,311</b></td>
+                                    <td><b>32,516</b></td>
+                                    <td><b>39,506</b></td>
+                                    <td><b>42,109</b></td>
+                                    <td><b>46,546</b></td>
+                                    <td><b>53,057</b></td>
+                                    <td><b>59,259</b></td>
+                                    <td><b>64,296</b></td>
+                                    <td><b>66,945</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">OPM %</td>
+                                    <td>29%</td>
+                                    <td>31%</td>
+                                    <td>26%</td>
+                                    <td>28%</td>
+                                    <td>27%</td>
+                                    <td>26%</td>
+                                    <td>27%</td>
+                                    <td>27%</td>
+                                    <td>28%</td>
+                                    <td>28%</td>
+                                    <td>26%</td>
+                                    <td>27%</td>
+                                    <td>27%</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Other Income</td>
+                                    <td>1,178</td>
+                                    <td>1,637</td>
+                                    <td>3,720</td>
+                                    <td>3,084</td>
+                                    <td>4,221</td>
+                                    <td>3,642</td>
+                                    <td>4,311</td>
+                                    <td>4,592</td>
+                                    <td>1,916</td>
+                                    <td>4,018</td>
+                                    <td>3,449</td>
+                                    <td>3,464</td>
+                                    <td>2,752</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Interest</td>
+                                    <td>49</td>
+                                    <td>39</td>
+                                    <td>104</td>
+                                    <td>33</td>
+                                    <td>32</td>
+                                    <td>52</td>
+                                    <td>198</td>
+                                    <td>924</td>
+                                    <td>637</td>
+                                    <td>784</td>
+                                    <td>779</td>
+                                    <td>778</td>
+                                    <td>791</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Profit before tax </b></td>
+                                    <td><b>18,090</b></td>
+                                    <td><b>25,402</b></td>
+                                    <td><b>26,298</b></td>
+                                    <td><b>31,840</b></td>
+                                    <td><b>34,513</b></td>
+                                    <td><b>39,092</b></td>
+                                    <td><b>41,563</b></td>
+                                    <td><b>42,248</b></td>
+                                    <td><b>43,760</b></td>
+                                    <td><b>51,678</b></td>
+                                    <td><b>56,907</b></td>
+                                    <td><b>61,997</b></td>
+                                    <td><b>63,941</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Tax %</td>
+                                    <td>22%</td>
+                                    <td>24%</td>
+                                    <td>24%</td>
+                                    <td>24%</td>
+                                    <td>24%</td>
+                                    <td>24%</td>
+                                    <td>24%</td>
+                                    <td>23%</td>
+                                    <td>26%</td>
+                                    <td>26%</td>
+                                    <td>26%</td>
+                                    <td>26%</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Net Profit</b></td>
+                                    <td><b>14,076</b></td>
+                                    <td><b>19,332</b></td>
+                                    <td><b>20,060</b></td>
+                                    <td><b>24,338</b></td>
+                                    <td><b>26,357</b></td>
+                                    <td><b>25,880</b></td>
+                                    <td><b>31,562</b></td>
+                                    <td><b>32,447</b></td>
+                                    <td><b>32,562</b></td>
+                                    <td><b>38,449</b></td>
+                                    <td><b>42,303</b></td>
+                                    <td><b>46,099</b></td>
+                                    <td><b>47,659</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">EPS in Rs</td>
+                                    <td>35.55</td>
+                                    <td>48.92</td>
+                                    <td>50.68</td>
+                                    <td>61.58</td>
+                                    <td>66.71</td>
+                                    <td>67.46</td>
+                                    <td>83.87</td>
+                                    <td>86.19</td>
+                                    <td>87.67</td>
+                                    <td>104.75</td>
+                                    <td>115.19</td>
+                                    <td>126.88</td>
+                                    <td>131.13</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Dividend Payout %</b></td>
+                                    <td><b>31%</b></td>
+                                    <td><b>33%</b></td>
+                                    <td><b>78%</b></td>
+                                    <td><b>35%</b></td>
+                                    <td><b>35%</b></td>
+                                    <td><b>37%</b></td>
+                                    <td><b>36%</b></td>
+                                    <td><b>85%</b></td>
+                                    <td><b>43%</b></td>
+                                    <td><b>41%</b></td>
+                                    <td><b>100%</b></td>
+                                    <td><b>58%</b></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="data-summary">
+                        <div class="data">
+                            <h4>Compounded Sales Growth</h4>
+                            <p><span>10 Years:</span> <span><b>11%</b></span></p>
+                            <p><span>5 Years:</span> <span><b>10%</b></span></p>
+                            <p><span>3 Years:</span> <span><b>14%</b></span></p>
+                            <p><span>TTM</span> <span><b>5%</b></span></p>
+                        </div>
+                        <div class="data">
+                            <h4>Compounded Profit Growth</h4>
+                            <p><span>10 Years:</span> <span><b>9%</b></span></p>
+                            <p><span>5 Years:</span> <span><b>8%</b></span></p>
+                            <p><span>3 Years:</span> <span><b>12%</b></span></p>
+                            <p><span>TTM</span> <span><b>8%</b></span></p>
+                        </div>
+                        <div class="data">
+                            <h4>Stock Price CAGR</h4>
+                            <p><span>10 Years:</span> <span><b>13%</b></span></p>
+                            <p><span>5 Years:</span> <span><b>15%</b></span></p>
+                            <p><span>3 Years:</span> <span><b>6%</b></span></p>
+                            <p><span>1 Year</span> <span><b>22%</b></span></p>
+                        </div>
+                        <div class="data">
+                            <h4>Return on Equity</h4>
+                            <p><span>10 Years:</span> <span><b>40%</b></span></p>
+                            <p><span>5 Years:</span> <span><b>44%</b></span></p>
+                            <p><span>3 Years:</span> <span><b>47%</b></span></p>
+                            <p><span>Last Year</span> <span><b>52%</b></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Balance Sheet -->
+        <section class="tab-content" id="balance-sheet">
+            <div class="data-container">
+                <h2 class="balance-sheet-title">Balance Sheet</h2>
+                <div class="balance-sheet-container">
+                    <div class="balance-sheet-header">
+                        <p class="consolidated-figures">Consolidated Figures in Rs. Crores</p>
+                        <a href="#" class="corporate-actions-button">Corporate Actions</a>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="balance-sheet-table">
+                            <tbody>
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Mar 2013</th>
+                                        <th>Mar 2014</th>
+                                        <th>Mar 2015</th>
+                                        <th>Mar 2016</th>
+                                        <th>Mar 2017</th>
+                                        <th>Mar 2018</th>
+                                        <th>Mar 2019</th>
+                                        <th>Mar 2020</th>
+                                        <th>Mar 2021</th>
+                                        <th>Mar 2022</th>
+                                        <th>Mar 2023</th>
+                                        <th>Mar 2024</th>
+                                        <th>Sep 2024</th>
+                                    </tr>
+                                </thead>
+                                <tr>
+                                    <td class="first-col">Equity Capital</td>
+                                    <td>181</td>
+                                    <td>182</td>
+                                    <td>183</td>
+                                    <td>184</td>
+                                    <td>185</td>
+                                    <td>186</td>
+                                    <td>187</td>
+                                    <td>188</td>
+                                    <td>189</td>
+                                    <td>190</td>
+                                    <td>191</td>
+                                    <td>191</td>
+                                    <td>191</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Reserves</td>
+                                    <td>69,791</td>
+                                    <td>81,135</td>
+                                    <td>91,740</td>
+                                    <td>103,945</td>
+                                    <td>117,230</td>
+                                    <td>128,475</td>
+                                    <td>143,619</td>
+                                    <td>160,002</td>
+                                    <td>171,905</td>
+                                    <td>189,123</td>
+                                    <td>211,564</td>
+                                    <td>211,564</td>
+                                    <td>211,564</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Borrowings</td>
+                                    <td>332</td>
+                                    <td>297</td>
+                                    <td>358</td>
+                                    <td>245</td>
+                                    <td>289</td>
+                                    <td>247</td>
+                                    <td>62</td>
+                                    <td>8,174</td>
+                                    <td>7,795</td>
+                                    <td>7,818</td>
+                                    <td>7,688</td>
+                                    <td>8,021</td>
+                                    <td>9,046</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Total Debt</td>
+                                    <td>10,536</td>
+                                    <td>11,213</td>
+                                    <td>12,446</td>
+                                    <td>14,560</td>
+                                    <td>15,892</td>
+                                    <td>18,234</td>
+                                    <td>19,485</td>
+                                    <td>20,672</td>
+                                    <td>19,540</td>
+                                    <td>18,452</td>
+                                    <td>17,803</td>
+                                    <td>17,803</td>
+                                    <td>17,803</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Other Liabilities</td>
+                                    <td>13,054</td>
+                                    <td>17,337</td>
+                                    <td>22,325</td>
+                                    <td>16,974</td>
+                                    <td>15,830</td>
+                                    <td>19,751</td>
+                                    <td>24,393</td>
+                                    <td>27,820</td>
+                                    <td>35,764</td>
+                                    <td>43,967</td>
+                                    <td>44,747</td>
+                                    <td>46,962</td>
+                                    <td>50,583</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Total Liabilities</b></td>
+                                    <td><b>51,932</b></td>
+                                    <td><b>66,829</b></td>
+                                    <td><b>73,318</b></td>
+                                    <td><b>88,292</b></td>
+                                    <td><b>102,333</b></td>
+                                    <td><b>105,126</b></td>
+                                    <td><b>113,901</b></td>
+                                    <td><b>120,120</b></td>
+                                    <td><b>129,992</b></td>
+                                    <td><b>140,924</b></td>
+                                    <td><b>142,859</b></td>
+                                    <td><b>145,472</b></td>
+                                    <td><b>161,124</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Fixed Assets</td>
+                                    <td>15,890</td>
+                                    <td>18,234</td>
+                                    <td>20,456</td>
+                                    <td>23,890</td>
+                                    <td>27,540</td>
+                                    <td>31,780</td>
+                                    <td>35,905</td>
+                                    <td>39,672</td>
+                                    <td>42,875</td>
+                                    <td>46,120</td>
+                                    <td>48,560</td>
+                                    <td>48,560</td>
+                                    <td>48,560</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">CWIP</td>
+                                    <td>15,890</td>
+                                    <td>18,234</td>
+                                    <td>20,456</td>
+                                    <td>23,890</td>
+                                    <td>27,540</td>
+                                    <td>31,780</td>
+                                    <td>35,905</td>
+                                    <td>39,672</td>
+                                    <td>42,875</td>
+                                    <td>46,120</td>
+                                    <td>48,560</td>
+                                    <td>48,560</td>
+                                    <td>48,560</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Investments</td>
+                                    <td>8,560</td>
+                                    <td>9,212</td>
+                                    <td>10,556</td>
+                                    <td>12,348</td>
+                                    <td>14,672</td>
+                                    <td>16,890</td>
+                                    <td>18,902</td>
+                                    <td>21,450</td>
+                                    <td>23,785</td>
+                                    <td>26,098</td>
+                                    <td>28,673</td>
+                                    <td>28,673</td>
+                                    <td>28,673</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Other Assets</td>
+                                    <td>5,230</td>
+                                    <td>5,780</td>
+                                    <td>6,120</td>
+                                    <td>7,450</td>
+                                    <td>8,320</td>
+                                    <td>9,560</td>
+                                    <td>10,345</td>
+                                    <td>11,672</td>
+                                    <td>12,905</td>
+                                    <td>14,210</td>
+                                    <td>15,875</td>
+                                    <td>15,875</td>
+                                    <td>15,875</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Total Assets</b></td>
+                                    <td><b>1,250</b></td>
+                                    <td><b>1,450</b></td>
+                                    <td><b>1,780</b></td>
+                                    <td><b>2,120</b></td>
+                                    <td><b>2,450</b></td>
+                                    <td><b>2,890</b></td>
+                                    <td><b>3,234</b></td>
+                                    <td><b>3,672</b></td>
+                                    <td><b>3,890</b></td>
+                                    <td><b>4,120</b></td>
+                                    <td><b>4,350</b></td>
+                                    <td><b>4,350</b></td>
+                                    <td><b>4,350</b></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cash Flow -->
+        <section class="tab-content" id="cash-flow">
+            <div class="data-container">
+                <h2 class="cash-flow-title">Cash Flows</h2>
+                <div class="cash-flow-container">
+                    <div class="cash-flow-header">
+                        <p class="consolidated-figures">Consolidated Figures in Rs. Crores</p>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="cash-flow-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Mar 2013</th>
+                                    <th>Mar 2014</th>
+                                    <th>Mar 2015</th>
+                                    <th>Mar 2016</th>
+                                    <th>Mar 2017</th>
+                                    <th>Mar 2018</th>
+                                    <th>Mar 2019</th>
+                                    <th>Mar 2020</th>
+                                    <th>Mar 2021</th>
+                                    <th>Mar 2022</th>
+                                    <th>Mar 2023</th>
+                                    <th>Mar 2024</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="first-col">Cash from Operating Activity</td>
+                                    <td>11,615</td>
+                                    <td>14,751</td>
+                                    <td>19,369</td>
+                                    <td>19,109</td>
+                                    <td>25,223</td>
+                                    <td>25,067</td>
+                                    <td>28,593</td>
+                                    <td>32,369</td>
+                                    <td>38,802</td>
+                                    <td>39,949</td>
+                                    <td>41,965</td>
+                                    <td>44,338</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Cash from Investing Activity</td>
+                                    <td>-6,038</td>
+                                    <td>-9,452</td>
+                                    <td>-1,807</td>
+                                    <td>-5,010</td>
+                                    <td>-16,895</td>
+                                    <td>3,104</td>
+                                    <td>1,645</td>
+                                    <td>8,968</td>
+                                    <td>-7,956</td>
+                                    <td>-738</td>
+                                    <td>548</td>
+                                    <td>6,091</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Cash from Financing Activity</td>
+                                    <td>-5,729</td>
+                                    <td>-5,673</td>
+                                    <td>-17,168</td>
+                                    <td>-9,666</td>
+                                    <td>-11,026</td>
+                                    <td>-26,885</td>
+                                    <td>-27,897</td>
+                                    <td>-39,915</td>
+                                    <td>-32,634</td>
+                                    <td>-33,581</td>
+                                    <td>-47,878</td>
+                                    <td>-48,536</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Net Cash Flow</b></td>
+                                    <td><b>-152</b></td>
+                                    <td><b>-374</b></td>
+                                    <td><b>394</b></td>
+                                    <td><b>4,433</b></td>
+                                    <td><b>-2,698</b></td>
+                                    <td><b>1,286</b></td>
+                                    <td><b>2,341</b></td>
+                                    <td><b>1,422</b></td>
+                                    <td><b>-1,788</b></td>
+                                    <td><b>5,630</b></td>
+                                    <td><b>-5,365</b></td>
+                                    <td><b>1,893</b></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ratios -->
+        <section class="tab-content" id="ratios">
+            <div class="data-container">
+                <h2 class="ratios-title">Ratios</h2>
+                <div class="ratios-container">
+                    <div class="ratios-header">
+                        <p class="consolidated-figures">Consolidated Figures in %</p>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="ratios-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Mar 2013</th>
+                                    <th>Mar 2014</th>
+                                    <th>Mar 2015</th>
+                                    <th>Mar 2016</th>
+                                    <th>Mar 2017</th>
+                                    <th>Mar 2018</th>
+                                    <th>Mar 2019</th>
+                                    <th>Mar 2020</th>
+                                    <th>Mar 2021</th>
+                                    <th>Mar 2022</th>
+                                    <th>Mar 2023</th>
+                                    <th>Mar 2024</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="first-col">Debtor Days</td>
+                                    <td>82</td>
+                                    <td>81</td>
+                                    <td>79</td>
+                                    <td>81</td>
+                                    <td>70</td>
+                                    <td>74</td>
+                                    <td>68</td>
+                                    <td>71</td>
+                                    <td>67</td>
+                                    <td>80</td>
+                                    <td>81</td>
+                                    <td>81</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Inventory Days</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Days Payable</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col"><b>Cash Conversion Cycle</b></td>
+                                    <td><b>82</b></td>
+                                    <td><b>81</b></td>
+                                    <td><b>79</b></td>
+                                    <td><b>81</b></td>
+                                    <td><b>70</b></td>
+                                    <td><b>74</b></td>
+                                    <td><b>68</b></td>
+                                    <td><b>71</b></td>
+                                    <td><b>67</b></td>
+                                    <td><b>80</b></td>
+                                    <td><b>81</b></td>
+                                    <td><b>81</b></td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">Working Capital Days</td>
+                                    <td>70</td>
+                                    <td>52</td>
+                                    <td>33</td>
+                                    <td>62</td>
+                                    <td>63</td>
+                                    <td>61</td>
+                                    <td>70</td>
+                                    <td>67</td>
+                                    <td>62</td>
+                                    <td>36</td>
+                                    <td>33</td>
+                                    <td>36</td>
+                                </tr>
+                                <tr>
+                                    <td class="first-col">ROCE%</td>
+                                    <td>52%</td>
+                                    <td>56%</td>
+                                    <td>50%</td>
+                                    <td>51%</td>
+                                    <td>44%</td>
+                                    <td>39%</td>
+                                    <td>47%</td>
+                                    <td>47%</td>
+                                    <td>49%</td>
+                                    <td>54%</td>
+                                    <td>59%</td>
+                                    <td>64%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documents -->
+        <section class="documents-section" id="documents">
+            <h3>Documents</h3>
+            <div class="documents-container">
+                <div class="announcements">
+                    <h4>Announcements</h4>
+                    <button class="recent-button">Recent</button>
+                    <ul>
+                        <li>
+                            <a href="#">Announcement under Regulation 30 (LODR)-Press Release / Media Release</a>
+                            <span>1m - TCS Inks Deal with Bank of Bhutan to Modernize Digital Core, Enhance Customer
+                                Experience</span>
+                        </li>
+                        <li>
+                            <a href="#">Announcement under Regulation 30 (LODR)-Analyst / Investor Meet - Intimation</a>
+                            <span>2d - Schedule of Analyst/Institutional Investor Meetings for December 2024.</span>
+                        </li>
+                        <li>
+                            <a href="#">Compliances-Reg. 39 (3) - Details of Loss of Certificate / Duplicate
+                                Certificate</a>
+                            <span>29 Nov</span>
+                        </li>
+                        <li>
+                            <a href="#">Disclosures under Reg. 31(1) and 31(2) of SEBI (SAST) Regulations, 2011.</a>
+                            <span>29 Nov</span>
+                        </li>
+                        <li>
+                            <a href="#">Announcement under Regulation 30 (LODR)-Press Release / Media Release</a>
+                            <span>29 Nov - TCS awarded India’s Best Employer Brand by LinkedIn.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="annual-reports">
+                    <h4>Annual Reports</h4>
+                    <ul>
+                        <li><a href="#">Financial Year 2024</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2023</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2022</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2021</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2020</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2019</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2018</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2017</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2016</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2015</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2014</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2013</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2012</a><span>from bse</span></li>
+                        <li><a href="#">Financial Year 2011</a><span>from bse</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer  -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h2>Invest.io</h2>
+                <p>Stock analysis and insights tool</p>
+                <p>© 2024 Invest.io</p>
+            </div>
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul class="premium">
+                    <li><a href="/">Premium</a></li>
+                    <li><a href="/">What's New?</a></li>
+                    <li><a href="/">Learn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Team</h3>
+                <ul class="team">
+                    <li><a href="/">About us</a></li>
+                    <li><a href="/">Support</a></li>
+                    <li><a href="/">Help</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Theme</h3>
+                <ul class="theme">
+                    <li class="themes"><a href="javascript:void(0);" onclick="setLight()"><i
+                                class="fa-solid fa-sun"></i>
+                            Light</a></li>
+                    <li class="themes"><a href="javascript:void(0);" onclick="setDark()"><i
+                                class="fa-solid fa-moon"></i> Dark</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tools panel -->
+    <div class="tools-panel hidden">
+        <div class="panel-header">
+            <h2>Premium Features</h2>
+            <button id="close-tools-panel" class="close-btn">&times;</button>
+        </div>
+        <ul>
+            <li><a href="/"><i class="fa-solid fa-magnifying-glass"></i><span>Create a stock screen</span></a></li>
+            <li><a href="/"><i class="fa-solid fa-truck"></i><span>Commodity Prices</span></a></li>
+            <li><a href="/"><i class="fa-solid fa-hand-holding-dollar"></i><span>Search Shareholders</span></a></li>
+            <li><a href="/"><i class="fa-solid fa-bullhorn"></i><span>Latest Announcements</span></a></li>
+        </ul>
+        <button class="upgrade-btn">Upgrade to Premium</button>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="mobile-footer-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#screens" class="nav-item">
+            <i class="fa-solid fa-display"></i>
+            <span>Screens</span>
+        </a>
+        <a href="#mobile-search-trigger" class="nav-item">
+            <i class="fa-solid fa-search mobile-search"></i>
+        </a>
+        <a href="#mobile-tools-trigger" class="nav-item" id="tools-icon">
+            <i class="fa-solid fa-tools"></i>
+            <span>Tools</span>
+        </a>
+        <a href="/components/Login/login.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span class="bot">Login</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

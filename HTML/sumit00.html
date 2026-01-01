@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Slot Selection</title>
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Modal Styling */
+        .calendar-container {
+            width: 90%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #f1f1f1;
+            padding: 16px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .delivery-address {
+            padding: 16px;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .date-title {
+            padding: 12px;
+            font-weight: bold;
+            background-color: #f7f7f7;
+            color: #333;
+            border-top: 1px solid #ddd;
+        }
+
+        .time-slot {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            cursor: pointer;
+            border-top: 1px solid #ddd;
+            color: #333;
+        }
+
+        .time-slot.selected {
+            color: red;
+        }
+
+        .time-slot .icon {
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .time-slot:hover {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calendar-container">
+        <!-- Header -->
+        <div class="header">Delivery Options</div>
+
+        <!-- Delivery Address -->
+        <div class="delivery-address">
+            Deliver to: Home (Default)<br>
+            1276, Sekhon Home, Ranjit Nagar, Kharar, Mohali, Punjab 140301, Near Hemkunt school, Garden Colony, Pin -
+            140301
+        </div>
+
+        <!-- Available Dates and Time Slots -->
+        <div id="timeSlotContainer">
+            <!-- Dates and time slots will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample data for available slots
+        const timeSlotsData = {
+            "2024-11-04": ["7:00 AM - 11:00 AM", "11:00 AM - 3:00 PM", "3:00 PM - 7:00 PM", "6:00 PM - 10:00 PM"],
+            "2024-11-05": ["7:00 AM - 11:00 AM", "11:00 AM - 3:00 PM", "3:00 PM - 7:00 PM", "6:00 PM - 10:00 PM"],
+            "2024-11-06": ["7:00 AM - 11:00 AM", "11:00 AM - 3:00 PM", "3:00 PM - 7:00 PM"]
+        };
+
+        const timeSlotContainer = document.getElementById("timeSlotContainer");
+
+        // Render function for time slots
+        function renderTimeSlots(data) {
+            timeSlotContainer.innerHTML = ''; // Clear previous content
+
+            // Iterate over each date
+            for (const [date, slots] of Object.entries(data)) {
+                // Create date title element
+                const dateTitle = document.createElement("div");
+                dateTitle.className = "date-title";
+                dateTitle.textContent = new Date(date).toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "short",
+                    day: "numeric"
+                });
+                timeSlotContainer.appendChild(dateTitle);
+
+                // Create time slots for each date
+                slots.forEach((slot, index) => {
+                    const timeSlotDiv = document.createElement("div");
+                    timeSlotDiv.className = "time-slot";
+                    timeSlotDiv.innerHTML = `<span class="icon">🕒</span>${slot}`;
+
+                    // Click event to select time slot
+                    timeSlotDiv.addEventListener("click", () => selectTimeSlot(date, slot, timeSlotDiv));
+
+                    timeSlotContainer.appendChild(timeSlotDiv);
+                });
+            }
+        }
+
+        // Function to handle time slot selection
+        function selectTimeSlot(date, slot, element) {
+            // Deselect all time slots
+            document.querySelectorAll(".time-slot").forEach(slot => slot.classList.remove("selected"));
+
+            // Select clicked time slot
+            element.classList.add("selected");
+
+            // Output the selected slot (for demonstration)
+            console.log(`Selected slot: ${date} - ${slot}`);
+        }
+
+        // Initialize the calendar with sample data
+        renderTimeSlots(timeSlotsData);
+    </script>
+
+</body>
+
+</html>
